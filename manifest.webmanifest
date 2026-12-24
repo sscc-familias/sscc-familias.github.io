@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "SSCC Familias",
+  "short_name": "SSCC Familias",
+  "description": "Portal para las familias del Colegio Sagrados Corazones de Alicante",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F3F6FA",
+  "theme_color": "#1B5FAE",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
