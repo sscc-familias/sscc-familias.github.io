@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-GUvgIhJZh8Xx1gxppdsbEDbihTHqZDzDSJdY0BaKCnU='; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-eneh27EaGNpdjCoegkPeYTt41V165iC1lveCxz1sr0U='; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1B5FAE">
 <meta name="description" content="Portal para las familias del Colegio Sagrados Corazones de Alicante">
@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="SSCC Familias">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
-<!-- PORTAL FAMILIAS SSCC · app v1.0 · Este archivo no contiene datos ni claves. -->
+<!-- PORTAL FAMILIAS SSCC · app v1.1 · Este archivo no contiene datos ni claves. -->
 <style>
 @font-face{font-family:Nunito;src:url(nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
 :root{--azul:#1B5FAE;--azul-osc:#0E3F7E;--azul-claro:#3D8BDB;--rojo:#A3191F;--rojo-osc:#7A1016;--fondo:#F3F6FA;--texto:#1D2733;--suave:#566372;--borde:#E2E8F0;--ok:#2E7D4F;--celeste:#E8F0FB}
@@ -106,7 +106,7 @@ ol li svg{display:inline-block;vertical-align:-5px;font-size:23px;color:var(--az
 <header class="cab"><div class="cab-in"><button class="atras" id="atras" aria-label="Volver" hidden><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="m283.8-445.93 220.07 220.06q10.2 10.22 10.31 24 .12 13.78-10.07 24.08-10.2 10.33-24.07 10.21-13.87-.12-24.15-10.31l-278-278q-5.46-5.52-7.94-11.48-2.49-5.97-2.49-12.66t2.49-12.63q2.48-5.95 7.94-11.45l278.24-278.24q10.55-10.19 24.17-10.19 13.61 0 23.81 10.19 10.19 10.44 10.19 24.09 0 13.66-10.19 23.89L283.8-514.07h488.11q14.65 0 24.48 9.7t9.83 24.37q0 14.67-9.83 24.37-9.83 9.7-24.48 9.7H283.8Z"/></svg></button><div class="logo" id="logo"><img src="logo.png" alt="Colegio Sagrados Corazones"></div><div><h1 id="titulo">SSCC Familias</h1><p id="sub">Colegio Sagrados Corazones · Alicante</p></div></div></header>
 <div class="prueba" id="prueba" hidden>Versión de prueba · Los alumnos son inventados</div>
 <main id="main" tabindex="-1"><noscript><p class="t">Para usar el portal hace falta tener activado JavaScript en el navegador.</p></noscript></main>
-<footer class="pie" id="pie">© Colegio Sagrados Corazones · SSCC Familias v1.0</footer>
+<footer class="pie" id="pie">© Colegio Sagrados Corazones · SSCC Familias v1.1</footer>
 <div class="carga" id="carga" role="status" hidden><div class="disco"><img src="logo.png" alt=""></div><p id="tCarga">Cargando…</p></div>
 <div class="velo" id="velo" hidden><div class="ventana" role="dialog" aria-modal="true" aria-labelledby="vT"><h2 id="vT"></h2><p class="t" id="vX"></p><div class="bot"><button class="btn sec" id="vNo">Cancelar</button><button class="btn" id="vSi">Aceptar</button></div></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -234,7 +234,7 @@ function recibir(r) { datos = { hijos: r.hijos || [], avisos: r.avisos || [], mo
 function fallo(c) {
   main.textContent = '';
   var acceso = c === 'sin_acceso';
-  main.append(el('section', { c: 'tarjeta' },
+  poner(el('section', { c: 'tarjeta' },
     el('h2', {}, acceso ? 'No hay alumnos con este correo' : 'No se ha podido abrir'),
     el('p', { c: 't' }, acceso ? 'Puede que se esté actualizando. Inténtalo dentro de unos minutos y, si sigue igual, pregunta en Secretaría.' : mensaje(c)),
     el('button', { c: 'btn', on: abrir }, ico('refresh'), 'Volver a intentarlo'),
@@ -247,7 +247,8 @@ function error(t) {
 
 var VISTAS = {
   instalar: function () {
-    cabecera('SSCC Familias', 'Colegio Sagrados Corazones · Alicante', false);
+    var pedida = estado.v === 'instalar';      // ha llegado pulsando «Instalar la app»
+    cabecera(pedida ? 'Instalar la app' : 'SSCC Familias', 'Colegio Sagrados Corazones · Alicante', pedida);
     var t = el('section', { c: 'tarjeta' }, el('img', { c: 'icoapp', src: 'icono-192.png', alt: 'Icono de SSCC Familias' }));
     if (dentroDeOtraApp) {
       t.append(el('h2', { c: 'centro' }, 'Ábrelo en tu navegador'), el('ol', {},
@@ -265,9 +266,9 @@ var VISTAS = {
         el('li', {}, el('span', {}, 'Abre el menú del navegador ', ico('more_vert'), '.')),
         el('li', {}, el('span', {}, 'Elige ', el('b', {}, 'Añadir a pantalla de inicio'), ' o ', el('b', {}, 'Instalar aplicación'), '.')),
         el('li', {}, el('span', {}, 'Abre el icono «SSCC Familias».'))));
-      else t.append(el('p', { c: 'nota' }, 'En Chrome o Edge, pulsa el icono de instalar que sale a la derecha de la dirección. También puedes usarlo sin instalar.'));
+      else t.append(el('p', { c: 'nota' }, 'En Chrome o Edge, pulsa el icono de instalar que sale a la derecha de la dirección. Si no lo ves, puede que ya esté instalada: búscala entre tus aplicaciones. En Safari de Mac: Archivo → Añadir al Dock.'));
     }
-    main.append(t, el('button', { c: 'enl', on: function () { guarda(K.sinInst, 1); ir('correo'); } }, 'Continuar sin instalar'));
+    poner(t, pedida ? null : el('button', { c: 'enl', on: function () { guarda(K.sinInst, 1); ir('correo'); } }, 'Continuar sin instalar'));
   },
 
   correo: function () {
@@ -278,7 +279,7 @@ var VISTAS = {
       el('button', { c: 'btn', type: 'submit' }, ico('mail'), 'Enviarme un código'), el('p', { c: 'nota' }, 'Si el correo está registrado, te llegará un código de 6 cifras.'));
     f.onsubmit = function (e) { e.preventDefault(); pedirCodigo(c.value); };
     c.oninput = function () { if (!$('err').hidden) error(''); };
-    main.append(el('section', { c: 'tarjeta' }, f), el('p', { c: 't centro' }, '¿Has cambiado de correo? Pásate por Secretaría y lo actualizamos.'), legalEnlace());
+    poner(el('section', { c: 'tarjeta' }, f), el('p', { c: 't centro' }, '¿Has cambiado de correo? Pásate por Secretaría y lo actualizamos.'), instalarEnlace(), legalEnlace());
   },
 
   codigo: function () {
@@ -305,7 +306,7 @@ var VISTAS = {
     c.oninput = function () { var n = c.value.replace(/\D/g, '').slice(0, 6); if (c.value !== n) c.value = n; if (n.length === 6) f.requestSubmit(); };
     function cuenta() { var s = Math.ceil((p.otro - Date.now()) / 1000); otro.disabled = s > 0; otro.textContent = s > 0 ? 'Enviar otro código (' + s + ' s)' : 'Enviar otro código'; if (s <= 0) clearInterval(reloj); }
     reloj = setInterval(cuenta, 1000); cuenta();
-    main.append(el('section', { c: 'tarjeta' }, f),
+    poner(el('section', { c: 'tarjeta' }, f),
       el('section', { c: 'tarjeta' }, el('h2', {}, '¿No te llega?'), el('ol', {},
         el('li', {}, el('span', {}, 'Mira en la carpeta de ', el('b', {}, 'spam'), ' o ', el('b', {}, 'correo no deseado'), '.')),
         el('li', {}, el('span', {}, 'Abre el correo de «SSCC Familias» y pulsa ', el('b', {}, '«No es spam»'), '. Los próximos deberían llegarte a la bandeja de entrada.')),
@@ -316,20 +317,20 @@ var VISTAS = {
   portada: function () {
     cabecera('Hola, familia', 'Colegio Sagrados Corazones · Alicante', false);
     var n = datos.hijos.length, nv = nuevos();
-    main.append(el('div', { c: 'dos' },
+    poner(el('div', { c: 'dos' },
       el('button', { c: 'cuadro', on: function () { ir('hijos'); } }, el('div', { c: 'ico' }, ico('group')), el('div', {}, el('b', {}, 'Mis hijos'), el('span', {}, n === 1 ? '1 alumno' : n + ' alumnos'))),
       el('button', { c: 'cuadro r', on: function () { ir('avisos'); } }, nv ? el('div', { c: 'globo', 'aria-label': nv + ' sin leer' }, String(nv)) : null, el('div', { c: 'ico' }, ico('notifications')), el('div', {}, el('b', {}, 'Avisos'), el('span', {}, 'Del colegio')))),
-      el('div', { c: 'salidas' }, el('button', { c: 'enl', on: function () { confirmarSalir(false); } }, 'Salir de este dispositivo'),
+      el('div', { c: 'salidas' }, instalarEnlace(), el('button', { c: 'enl', on: function () { confirmarSalir(false); } }, 'Salir de este dispositivo'),
         el('button', { c: 'enl', on: function () { confirmarSalir(true); } }, 'Cerrar en todos mis dispositivos'), legalEnlace()));
   },
 
   hijos: function () {
     cabecera('Mis hijos', 'Toca para ver sus datos', true);
     datos.hijos.forEach(function (h, i) {
-      main.append(el('button', { c: 'fila', on: function () { ir('ficha', i); } }, el('div', { c: 'ini', 'aria-hidden': 'true' }, iniciales(h)),
+      poner(el('button', { c: 'fila', on: function () { ir('ficha', i); } }, el('div', { c: 'ini', 'aria-hidden': 'true' }, iniciales(h)),
         el('div', {}, el('b', {}, h.nombre + ' ' + h.apellidos), el('span', {}, cursoGrupo(h))), ico('chevron_right')));
     });
-    main.append(el('p', { c: 't centro' }, 'Solo salen los alumnos registrados con tu correo en Secretaría.'));
+    poner(el('p', { c: 't centro' }, 'Solo salen los alumnos registrados con tu correo en Secretaría.'));
   },
 
   ficha: function () {
@@ -338,13 +339,13 @@ var VISTAS = {
     var d = el('dl', {});
     [['school', 'Curso y grupo', cursoGrupo(h)], ['person', 'Tutor/a', h.tutor || 'Sin indicar todavía'], ['restaurant', 'Comedor', h.comedor ? 'Sí' + dias(h.dias) : 'No'], ['alternate_email', 'Correo del alumno', h.correo || 'Todavía no tiene']]
       .forEach(function (x) { d.append(el('div', { c: 'dato' }, ico(x[0]), el('div', {}, el('dt', {}, x[1]), el('dd', {}, x[2])))); });
-    main.append(d, el('p', { c: 'aviso-am' }, '¿Algún dato mal? Avisa a Secretaría.'));
+    poner(d, el('p', { c: 'aviso-am' }, '¿Algún dato mal? Avisa a Secretaría.'));
   },
 
   avisos: function () {
     cabecera('Avisos', 'Del colegio', true);
-    if (!datos.avisos.length) main.append(el('p', { c: 't centro' }, 'No tienes avisos.'));
-    datos.avisos.forEach(function (a) { main.append(el('section', { c: 'tarjeta' }, el('h2', {}, a.titulo), el('p', { c: 't' }, a.texto))); });
+    if (!datos.avisos.length) poner(el('p', { c: 't centro' }, 'No tienes avisos.'));
+    datos.avisos.forEach(function (a) { poner(el('section', { c: 'tarjeta' }, el('h2', {}, a.titulo), el('p', { c: 't' }, a.texto))); });
     guarda(K.vistos, datos.avisos.map(function (a) { return a.id; }));
   },
 
@@ -359,9 +360,11 @@ var VISTAS = {
      ['Cuánto se guardan', 'La sesión dura 30 días. El registro de accesos se borra cada 31 de agosto. En tu dispositivo solo se guarda la clave de la sesión y qué avisos has visto; mientras entras, también tu correo durante 10 minutos.'],
      ['Tus derechos', 'Puedes pedir el acceso, la rectificación, la supresión, la limitación o la oposición en Secretaría. Si no estás de acuerdo con la respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).']]
       .forEach(function (x) { s.append(el('h2', {}, x[0]), el('p', { c: 't' }, x[1])); });
-    main.append(s);
+    poner(s);
   }
 };
+
+function poner() { for (var i = 0; i < arguments.length; i++) if (arguments[i]) main.append(arguments[i]); }
 
 /* ---------- Textos de la ficha ---------- */
 function cursoGrupo(h) {
@@ -376,6 +379,7 @@ function dias(d) {
 }
 function iniciales(h) { return ((h.nombre || '').charAt(0) + (h.apellidos || '').charAt(0)).toUpperCase(); }
 function nuevos() { var v = lee(K.vistos) || []; return datos.avisos.filter(function (a) { return v.indexOf(a.id) === -1; }).length; }
+function instalarEnlace() { return instalada() ? null : el('button', { c: 'enl', type: 'button', on: function () { ir('instalar'); } }, 'Instalar la app en este dispositivo'); }
 function legalEnlace() { return el('button', { c: 'enl', type: 'button', on: function () { ir('legal'); } }, 'Información sobre protección de datos'); }
 
 /* ---------- Acciones ---------- */
